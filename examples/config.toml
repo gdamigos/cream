@@ -9,7 +9,7 @@ stale_login_days = 30   # warn about saved logins not refreshed for this long, 0
 log = true             # local activity log in cream.log, never contains secrets
 
 # the tools cream manages, remove one and cream ignores it everywhere
-adapters = ["claude", "codex", "github", "gitlab", "git"]
+adapters = ["claude", "codex", "agy", "github", "gitlab", "git"]
 
 [ui]
 intro = true            # the intro animation

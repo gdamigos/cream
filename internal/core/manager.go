@@ -840,7 +840,7 @@ func (m *Manager) RemoveRule(profile string, idx int, dryRun bool) ([]adapter.Ch
 	return changes, nil
 }
 
-var toolAdapter = map[string]string{"claude": "claude", "codex": "codex", "gh": "github", "glab": "gitlab"}
+var toolAdapter = map[string]string{"claude": "claude", "codex": "codex", "agy": "agy", "gh": "github", "glab": "gitlab"}
 
 // only errors from the launched tool's own adapter are fatal, others become warnings
 func (m *Manager) SessionEnv(ctx context.Context, profile, tool string) (vars []string, finish func(), warnings []string, err error) {
@@ -862,6 +862,10 @@ func (m *Manager) SessionEnv(ctx context.Context, profile, tool string) (vars []
 		if err != nil {
 			if a.ID() == primary {
 				return nil, nil, nil, fmt.Errorf("%s: %w", a.Name(), err)
+			}
+			// a tool that can't have its own session login only matters when it is the one being run
+			if skip := (adapter.SkipError{}); errors.As(err, &skip) {
+				continue
 			}
 			warnings = append(warnings, a.Name()+": "+err.Error())
 			continue

@@ -87,6 +87,34 @@ func TestFailedSwitchRollsBack(t *testing.T) {
 	}
 }
 
+// agy's login is a keyring item, not a file, so a failed switch must put it back and cream run can't give agy its own
+func TestAgySwitchAndRun(t *testing.T) {
+	m, r := newManager(t, []adapter.Adapter{adapters.Claude{}, adapters.Agy{}, failing{}})
+	r.Bins["agy"] = true
+	item := "gemini/antigravity-unified"
+	m.AddProfile("work", "", config.GitIdentity{})
+	m.AddProfile("home", "", config.GitIdentity{})
+	loginClaude(t, m, "w@corp", "W1")
+	r.Keys[item] = `{"id_token_email":"w@corp","token":{"access_token":"AW"}}`
+	m.Import(ctx, "work", []string{"claude", "agy"}, false, nil)
+	r.Keys[item] = `{"id_token_email":"h@home","token":{"access_token":"AH"}}`
+	m.Import(ctx, "home", []string{"agy"}, false, nil)
+	m.Cfg.Active = "home"
+
+	if res, err := m.Use(ctx, "work", UseOptions{}, nil); err == nil || !res.RolledBack {
+		t.Fatalf("expected rollback, got %v", err)
+	}
+	if !strings.Contains(r.Keys[item], "AH") {
+		t.Fatalf("agy login not rolled back: %s", r.Keys[item])
+	}
+	if _, _, _, err := m.SessionEnv(ctx, "work", "agy"); err == nil || !strings.Contains(err.Error(), "--only agy") {
+		t.Fatalf("cream run agy: %v", err)
+	}
+	if _, _, warns, err := m.SessionEnv(ctx, "work", "claude"); err != nil || len(warns) != 0 {
+		t.Fatalf("cream run claude: %v %v", err, warns)
+	}
+}
+
 func TestDryRunChangesNothing(t *testing.T) {
 	m, _ := newManager(t, []adapter.Adapter{adapters.Claude{}, adapters.Codex{}})
 	m.AddProfile("work", "", config.GitIdentity{})

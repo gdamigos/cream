@@ -33,7 +33,7 @@ type Check struct {
 }
 
 // adapters whose saved account lives in the vault
-var secretAdapters = map[string]bool{"claude": true, "codex": true, "gitlab": true}
+var secretAdapters = map[string]bool{"claude": true, "codex": true, "agy": true, "gitlab": true}
 
 // read only: no network, no prompts from cream, nothing is written
 func (m *Manager) Doctor(ctx context.Context, dir string) []Check {

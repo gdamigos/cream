@@ -365,7 +365,7 @@ func (g GitIdentity) Verify(ctx context.Context, env *adapter.Env) (string, erro
 
 // order here is the display order
 func All() []adapter.Adapter {
-	return []adapter.Adapter{Claude{}, Codex{}, GitHub{}, GitLab{}, GitIdentity{}}
+	return []adapter.Adapter{Claude{}, Codex{}, Agy{}, GitHub{}, GitLab{}, GitIdentity{}}
 }
 
 func IDs() []string {
