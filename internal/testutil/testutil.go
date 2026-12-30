@@ -29,10 +29,36 @@ type FakeRunner struct {
 	Bins    map[string]bool // what LookPath finds
 	// these run for real, like git
 	Passthrough map[string]bool
+	// stands in for the os keyring, keyed by "service/user"
+	Keys map[string]string
 }
 
 func NewFakeRunner() *FakeRunner {
-	return &FakeRunner{Outputs: map[string]string{}, Errors: map[string]error{}, Bins: map[string]bool{}, Passthrough: map[string]bool{}}
+	return &FakeRunner{Outputs: map[string]string{}, Errors: map[string]error{}, Bins: map[string]bool{}, Passthrough: map[string]bool{}, Keys: map[string]string{}}
+}
+
+func (f *FakeRunner) Get(service, user string) (string, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	v, ok := f.Keys[service+"/"+user]
+	if !ok {
+		return "", adapter.ErrKeyNotFound
+	}
+	return v, nil
+}
+
+func (f *FakeRunner) Set(service, user, secret string) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.Keys[service+"/"+user] = secret
+	return nil
+}
+
+func (f *FakeRunner) Delete(service, user string) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	delete(f.Keys, service+"/"+user)
+	return nil
 }
 
 func (f *FakeRunner) Run(ctx context.Context, stdin []byte, env []string, name string, args ...string) ([]byte, error) {

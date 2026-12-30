@@ -25,7 +25,7 @@ Anything that breaks one of these is a security bug.
 
 ## Known limits
 
-- cream swaps the logins your tools already store. It doesn't change how Claude Code, Codex, gh or glab protect their own live credentials.
+- cream swaps the logins your tools already store. It doesn't change how Claude Code, Codex, agy, gh or glab protect their own live credentials.
 - It isn't a defence against someone who already has access to your user account.
 - A protected profile's password guards its saved data, not its live session. While it is active its logins sit in the tools' own files like any other, and someone at the same account can still delete it or change the files by hand.
 

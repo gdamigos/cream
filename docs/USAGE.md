@@ -61,7 +61,7 @@ cream profile password <name> [--remove]   set, change or remove a profile's pas
 cream profile list
 cream profile remove <name> --yes [--forgot-password]   also deletes its saved logins
 cream profile forget <name> --only claude[,…] --yes   drop saved logins, keep the profile
-cream import <profile> [--only claude,codex,github,gitlab,git] [--gitlab-host HOST]
+cream import <profile> [--only claude,codex,agy,github,gitlab,git] [--gitlab-host HOST]
 cream use [profile] [--only …]          switch every tool (no profile: the folder's .cream picks it)
 cream run [profile] <command> [args…]   run one tool as a profile, this terminal only
 cream init [profile] [--only …] [--force]   pick a profile for this folder (writes .cream)
@@ -96,7 +96,7 @@ cream use work --only github,gitlab,git
 ## Switching everything vs. one terminal
 
 - `cream use work` changes every tool's login files, so every new terminal and editor uses `work`.
-- `cream run work claude` starts only that program as `work` and leaves everything else alone, so two accounts can run side by side. Put `--` before a command with its own flags: `cream run personal -- gh pr list`.
+- `cream run work claude` starts only that program as `work` and leaves everything else alone, so two accounts can run side by side. Put `--` before a command with its own flags: `cream run personal -- gh pr list`. Antigravity (`agy`) can't be run this way, it has one login per machine.
 
 ## A profile per folder
 
@@ -158,7 +158,7 @@ With `usage_check = true`, cream also asks Anthropic and OpenAI how much of thei
 
 ## Lock mode
 
-`cream lock` logs Claude Code, Codex, gh and glab out and removes your git identity, so nothing can push or commit until `cream unlock`. Logins are saved to the vault first, so unlocking needs no new login.
+`cream lock` logs Claude Code, Codex, Antigravity, gh and glab out and removes your git identity, so nothing can push or commit until `cream unlock`. Logins are saved to the vault first, so unlocking needs no new login.
 
 `cream lock work` only logs out the tools signed in as work's accounts and turns work's git rules off. `work` can't be switched to or run until `cream unlock work`, while other profiles keep working. Unlocking a profile never overwrites a login you made in the meantime.
 
@@ -170,7 +170,7 @@ Every switch saves an encrypted backup first. `cream restore` goes back to the l
 
 ## Good to know
 
-- Claude Code and Codex sessions that are already open keep the old account until you restart them.
+- Claude Code, Codex and Antigravity sessions that are already open keep the old account until you restart them.
 - Headless Debian usually has no Secret Service, so cream uses the encrypted file vault and asks for a passphrase (or reads `CREAM_VAULT_PASSPHRASE`).
 - glab tokens stored in the OS keyring instead of `config.yml` aren't supported yet.
 

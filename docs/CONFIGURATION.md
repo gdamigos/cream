@@ -9,7 +9,7 @@ update_check = true     # at most once a day, only tells you about new versions
 usage_check = false     # opt-in: ask Anthropic and OpenAI for your Claude Code and Codex plan usage
 stale_login_days = 30   # warn about saved logins not refreshed for this long, 0 turns it off
 log = true              # local activity log, never contains secrets
-adapters = ["claude", "codex", "github", "gitlab", "git"]
+adapters = ["claude", "codex", "agy", "github", "gitlab", "git"]
 
 [ui]
 intro = true

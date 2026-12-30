@@ -8,6 +8,7 @@ Each tool is handled by an **adapter** that knows where that tool keeps its logi
 | --- | --- | --- | --- |
 | **Claude Code** | Windows and Linux: `~/.claude/.credentials.json` and the `oauthAccount` part of `~/.claude.json` (everything else in it is kept). macOS: the Keychain item `Claude Code-credentials` and `~/.claude.json`. Honours `CLAUDE_CONFIG_DIR`. | `CLAUDE_CONFIG_DIR=<cream>/sessions/<profile>/claude`. Refreshed tokens are saved back when the session ends. | `profile:<name>:claude` |
 | **Codex** | `$CODEX_HOME/auth.json` (default `~/.codex`). Needs `cli_auth_credentials_store = "file"` in Codex's `config.toml`, and `cream status` warns if it is missing. | `CODEX_HOME=<cream>/sessions/<profile>/codex` | `profile:<name>:codex` |
+| **Antigravity** (`agy`) | The OS keyring item `gemini` / `antigravity-unified` (Windows Credential Manager, macOS Keychain or Secret Service), which is backed up too. | not supported, agy has one login per machine, so use `cream use --only agy` | `profile:<name>:agy` |
 | **GitHub CLI** | Runs `gh auth switch --hostname H --user U`, using gh's own support for several accounts. cream stores no GitHub secret, except for [password protected profiles](#password-protected-profiles). `hosts.yml` is backed up. | `GH_TOKEN`, read from `gh auth token` | nothing, or `profile:<name>:github` for a protected profile that isn't active |
 | **GitLab CLI** | The `hosts.<host>` part of glab's `config.yml`, edited in place so your comments are kept | `GITLAB_TOKEN`, `GITLAB_HOST` | `profile:<name>:gitlab` |
 | **Git identity** | A marked block at the end of `~/.gitconfig` (or `$GIT_CONFIG_GLOBAL`) plus `<cream>/git/<profile>.gitconfig`. Nothing outside the block is touched. | nothing, the identity follows the switch or the repo's rules | nothing |
@@ -50,6 +51,7 @@ The UI does step 1 for the active profile too, when its terminal loses focus and
 | --- | --- | --- |
 | Claude Code | deletes the credentials and the `oauthAccount` block | writes them back |
 | Codex | deletes `auth.json` | writes it back |
+| Antigravity | deletes its keyring item | writes it back |
 | GitHub CLI | reads each token with `gh auth token`, then `gh auth logout` (every account, or only the profile's) | `gh auth login --with-token` with the token on stdin, then `gh auth switch` |
 | GitLab CLI | removes the `token` from that host's entry in `config.yml` | puts the saved entry back |
 | Git identity | drops the locked profiles' rules from the managed block, and the global identity when everything is locked | puts them back |

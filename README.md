@@ -18,7 +18,7 @@
 ### cream
 
 **One switch for every CLI login you have.**
-Move Claude Code, Codex, GitHub, GitLab and your git identity between `work` and `personal` with one key.
+Move Claude Code, Codex, Antigravity, GitHub, GitLab and your git identity between `work` and `personal` with one key.
 
 [![CI](https://github.com/gdamigos/cream/actions/workflows/ci.yml/badge.svg)](https://github.com/gdamigos/cream/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/gdamigos/cream/actions/workflows/codeql.yml/badge.svg)](https://github.com/gdamigos/cream/actions/workflows/codeql.yml)
@@ -75,7 +75,7 @@ cream profile add work     --git-name "Cream Work" --git-email cream@company.com
 cream profile add personal --git-name "Cream"      --git-email cream@example.org
 
 # 2. log in to your tools as WORK the normal way
-#    (claude /login, codex login, gh auth login, glab auth login), then save them
+#    (claude /login, codex login, agy login, gh auth login, glab auth login), then save them
 cream import work
 
 # 3. log in as PERSONAL and save again

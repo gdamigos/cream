@@ -47,8 +47,8 @@ On Windows PowerShell use `$env:CREAM_HOME="$env:TEMP\cream-try"` instead.
 main.go                   entry point, embeds VERSION
 internal/cli              one file per command group: profile, switch (import, use, run), lock, doctor, status, rules, backups, version
 internal/tui              terminal UI: model, keys, actions, forms, run, update_window, view, modals, tagline, theme
+internal/adapters         one file per tool: claude, codex, agy, github, gitlab, gitid
 internal/core             manager (import, switch, rollback, restore, sessions, rules), lock, doctor
-internal/adapters         one file per tool: claude, codex, github, gitlab, gitid
 internal/adapter          what every adapter has to implement
 internal/vault            OS keyring and the encrypted file vault
 internal/backup           encrypted backups
